@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnonDrop — Анонимные сообщения в Telegram | Признания, прожарка и игры</title>
+  <meta name="description" content="AnonDrop (@AnonDropRobot) — быстрый и яркий Telegram-бот для анонимных сообщений. Получай тайные признания, кружки, голосовые и фото, играй в Су-е-фа и прожарку в чатах. AI-модерация без токсичности и спама.">
+  <meta name="keywords" content="анонимные сообщения телеграм, бот анонимка, AnonDrop, AnonDropRobot, тайные признания в тг, вопросы в профиль тикток инстаграм, су-е-фа бот, анонимный чат телеграм">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0914">
+  <link rel="canonical" href="https://anondrop.bot/">
+
+  <!-- Open Graph / Telegram / VK -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AnonDrop">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://anondrop.bot/">
+  <meta property="og:title" content="AnonDrop — Твои секреты под защитой 🤫">
+  <meta property="og:description" content="Получай анонимные сообщения, кружки и признания в Telegram. Запускай прожарку, обнимашки и Су-е-фа в чатах. Бесплатно и без спама.">
+  <meta property="og:image" content="pic/Тайный привет в школьном коридоре.png">
+  <meta property="og:image:alt" content="AnonDrop — анонимные сообщения в Telegram">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AnonDrop — Анонимные сообщения в Telegram">
+  <meta name="twitter:description" content="Персональная ссылка для тайных признаний, голосовых и кружков. Инлайн-игры для чатов и AI-защита от хейта.">
+  <meta name="twitter:image" content="pic/Тайный привет в школьном коридоре.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AnonDrop",
+    "alternateName": "@AnonDropRobot",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "Telegram (iOS, Android, Desktop, Web)",
+    "url": "https://t.me/AnonDropRobot",
+    "description": "Молодёжный Telegram-бот для получения анонимных сообщений любого формата (текст, фото, видео, голосовые, кружки, стикеры, GIF), двусторонних анонимных переписок и инлайн-игр в чатах с AI-модерацией.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    },
+    "inLanguage": ["ru", "en", "zh", "es", "it", "de"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Узнает ли получатель, кто отправил сообщение в AnonDrop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. Бот полностью скрывает данные отправителя — даже при ответе в двусторонней переписке личность остаётся в секрете."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Какие форматы сообщений поддерживает бот?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Текст, фото, видео, голосовые сообщения, видеокружки, стикеры, GIF-анимации, аудио и документы."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как защититься от спама и токсичных сообщений?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Встроенная AI-модерация автоматически фильтрует угрозы, травлю и скам. Дополнительно можно заблокировать отправителя в 1 тап, отключить медиа, поставить приём на паузу или сбросить ссылку."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что умеет AnonDrop в групповых чатах и каналах?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Через инлайн-режим @anondroprobot можно отправить карточку для анонимных сообщений, запустить «Честную прожарку», «Тайное признание», «Обнимашки», сыграть в «Су-е-фа» 1 на 1 или крутануть «Жребий / Рулетку»."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AnonDrop — на главную">
+        <span class="brand-badge">🕵️</span>
+        <span class="brand-text">Anon<span class="accent">Drop</span></span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#features">Фишки</a>
+        <a href="#inline">Инлайн-игры</a>
+        <a href="#screens">Скриншоты</a>
+        <a href="#safety">Безопасность</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="https://t.me/AnonDropRobot" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glow">
+        Запустить бота
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-tag">
+            <span class="dot"></span>
+            Бесплатно • Без спама • Telegram Bot
+          </div>
+          <h1>
+            Лови тайные<br>
+            <span class="gradient-text">признания и вайб</span><br>
+            в один клик
+          </h1>
+          <p class="hero-lead">
+            <strong>AnonDrop</strong> — твоя персональная ссылка для анонимных сообщений в Telegram, TikTok и Instagram.
+            Принимай текст, кружки, голосовые и стикеры, отвечай в скрытых тредах и запускай прожарку с друзьями.
+          </p>
+          <div class="hero-actions">
+            <a href="https://t.me/AnonDropRobot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              🚀 Получить свою ссылку
+            </a>
+            <a href="#features" class="btn btn-ghost btn-lg">
+              Смотреть фишки
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>9 форматов</strong>
+              <span>текст, кружки, голос, фото</span>
+            </div>
+            <div class="stat-item">
+              <strong>AI-щит</strong>
+              <span>автобан токсиков 24/7</span>
+            </div>
+            <div class="stat-item">
+              <strong>6 языков</strong>
+              <span>RU, EN, ZH, ES, IT, DE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img
+              src="pic/Тайный привет в школьном коридоре.png"
+              alt="AnonDrop — тайные сообщения и анонимный чат в Telegram"
+              class="hero-img"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+            >
+            <div class="floating-chip chip-1">💌 Новое сообщение!</div>
+            <div class="floating-chip chip-2">✊✌️✋ Су-е-фа 1 на 1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ZERO FRICTION</span>
+          <h2>Старт за 10 секунд</h2>
+          <p>Никаких регистраций, паролей и платных подписок. Всё работает прямо внутри Telegram.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Забирай ссылку</h3>
+            <p>Нажми <code>/start</code> в <strong>@AnonDropRobot</strong> и скопируй персональную ссылку одним тапом.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Кидай в профиль</h3>
+            <p>Добавь её в био Telegram, TikTok, Reels или закрепи карточкой в своём канале и чате.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Читай и отвечай</h3>
+            <p>Получай анонимки с живыми эффектами 🔥❤️🎉 и переписывайся в скрытых тредах.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ВОЗМОЖНОСТИ</span>
+          <h2>Всё, что нужно для <span class="gradient-text">живого общения</span></h2>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="bento-icon">🎙️</div>
+            <h3>Любой формат контента</h3>
+            <p>
+              Не только сухой текст: отправляй и получай <strong>фото, видео, голосовые, видеокружки, стикеры, GIF, аудио и документы</strong>.
+              А если не хочешь получать медиа от незнакомцев — отключи их в настройках в 1 клик.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">💬</div>
+            <h3>Бесконечные треды</h3>
+            <p>Нажми «Ответить» на любую анонимку — собеседник получит ответ с цитатой и сможет продолжить диалог инкогнито.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">✨</div>
+            <h3>Эффекты и стиль</h3>
+            <p>Сообщения приходят с нативными эффектами Telegram (🔥, ❤️, 🎉), цветными кнопками и готовыми шаблонами для оформления био.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">🎲</div>
+            <h3>Идеи вопросов и пост в канал</h3>
+            <p>Не знаешь, что спросить у подписчиков? Бот подкинет идеи вопросов и поможет красиво опубликовать ссылку в канал.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="bento-icon">📊</div>
+            <h3>Статистика и полный контроль</h3>
+            <p>
+              Смотри, сколько анонимок пришло и сколько ты отправил сам. Ставь приём на паузу, меняй <code>short_code</code> ссылки при спаме
+              или удаляй отправленное сообщение у получателя, если передумал.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE GAMES -->
+    <section id="inline" class="inline-section">
+      <div class="container inline-grid">
+        <div class="inline-copy">
+          <span class="eyebrow">ИНЛАЙН-РЕЖИМ @anondroprobot</span>
+          <h2>Раскачай любой чат <span class="gradient-text">прямо из строки ввода</span></h2>
+          <p>
+            Набери <code>@anondroprobot</code> в любом чате или канале и выбери интерактивную карточку:
+          </p>
+          <ul class="inline-list">
+            <li><span>🤫</span><div><strong>Написать мне анонимно</strong> — классическая карточка с кнопкой в твоём чате или канале.</div></li>
+            <li><span>🔥</span><div><strong>Честная прожарка / Оценка вайба</strong> — собери честные мнения и оценки от 1 до 10.</div></li>
+            <li><span>❤️</span><div><strong>Тайное признание / Секрет</strong> — для комплиментов, симпатий и признаний.</div></li>
+            <li><span>🫂</span><div><strong>Обнять собеседника</strong> — тёплые обнимашки с кнопкой ответа (можно дописать имя).</div></li>
+            <li><span>✊✌️✋</span><div><strong>Су-е-фа (1 на 1)</strong> — брось вызов другу: ходы скрыты до вскрытия!</div></li>
+            <li><span>🎲</span><div><strong>Жребий / Рулетка</strong> — собери участников или выбери, кто сегодня платит за кофе.</div></li>
+          </ul>
+        </div>
+        <div class="inline-visual">
+          <div class="screen-stack">
+            <img src="pic/screens/Capture3.PNG" alt="Инлайн-меню AnonDrop в Telegram" class="screen-img screen-main" loading="lazy">
+            <img src="pic/screens/Capture4.PNG" alt="Игра Су-е-фа 1 на 1 в AnonDrop" class="screen-img screen-float" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section id="screens" class="screens-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ИНТЕРФЕЙС</span>
+          <h2>Чистый UX без лишнего шума</h2>
+          <p>Реальные скриншоты из <strong>@AnonDropRobot</strong> — всё под рукой в два тапа.</p>
+        </div>
+        <div class="screens-grid">
+          <figure class="screen-card">
+            <img src="pic/screens/Capture1.PNG" alt="Главное меню и персональная ссылка AnonDrop" loading="lazy">
+            <figcaption>Стартовая карточка, быстрое копирование ссылки, идеи вопросов и статистика</figcaption>
+          </figure>
+          <figure class="screen-card">
+            <img src="pic/screens/Capture2.PNG" alt="Настройки AnonDrop: приём, медиа, эффекты, 6 языков" loading="lazy">
+            <figcaption>Гибкие настройки: пауза приёма, фильтр медиа, эффекты, сброс ссылки и 6 языков</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section id="safety" class="safety-section">
+      <div class="container">
+        <div class="safety-box">
+          <div class="safety-text">
+            <span class="eyebrow">AI-МОДЕРАЦИЯ И ПРИВАТНОСТЬ</span>
+            <h2>Анонимность — да.<br>Токсичность — <span class="accent">нет.</span></h2>
+            <p>
+              Каждое сообщение проходит быструю AI-проверку: нейросеть отсекает угрозы, травлю и скам ещё до доставки.
+              А если кто-то всё равно надоедает — заблокируй отправителя в 1 тап, не раскрывая его личности, или сбрось свою ссылку.
+            </p>
+            <div class="safety-badges">
+              <span>🛡️ AI-фильтр текста и картинок</span>
+              <span>🚫 Блок отправителя в 1 тап</span>
+              <span>🔄 Мгновенный сброс ссылки</span>
+              <span>⏸️ Пауза приёма в любой момент</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Частые вопросы</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Узнает ли получатель, кто ему написал?</summary>
+            <p>Нет. Бот не передаёт имя, username или ID отправителя. Даже при ответе в треде оба участника остаются полностью анонимными.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Это платно? Есть ли подписки?</summary>
+            <p>Нет, все функции AnonDrop — получение и отправка сообщений, медиа, эффекты, инлайн-игры и статистика — полностью бесплатны.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли запретить фото и кружки?</summary>
+            <p>Да! В разделе «⚙️ Настройки» можно выключить медиа-контент, и тогда тебе будут приходить только текстовые сообщения.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Что делать, если ссылку заспамили?</summary>
+            <p>В настройках нажми «Сбросить и обновить ссылку» — старая ссылка перестанет работать, а ты получишь новую.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Готов узнать, что о тебе думают? 🤫</h2>
+          <p>Запускай <strong>@AnonDropRobot</strong>, кидай ссылку в профиль и лови первые признания уже через минуту.</p>
+          <a href="https://t.me/AnonDropRobot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            🔥 Открыть @AnonDropRobot
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Anon<span class="accent">Drop</span></span>
+        <p>Анонимные сообщения и инлайн-игры в Telegram.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/AnonDropRobot" target="_blank" rel="noopener noreferrer">Telegram-бот</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
