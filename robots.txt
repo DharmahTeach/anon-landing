@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-Sitemap: https://anondrop.bot/sitemap.xml
+Sitemap: https://anondrop.dontseekme.ru/sitemap.xml
