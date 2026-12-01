@@ -1,9 +1,9 @@
-# AnonDrop (@AnonDropRobot)
+﻿# AnonDrop (@AnonDropRobot)
 
 > Молодёжный Telegram-бот для получения анонимных сообщений, двусторонних скрытых переписок и инлайн-игр в чатах с AI-модерацией.
 
 ## Основная информация
-- **Telegram-бот**: [@AnonDropRobot](https://t.me/AnonDropRobot)
+- **Telegram-бот**: [@AnonDropRobot](https://t.me/AnonDropRobot?start=from_landing)
 - **Формат**: Бесплатный Telegram-бот без платных тарифов и подписок
 - **Языки интерфейса**: Русский, English, 中文, Español, Italiano, Deutsch (6 языков)
 
