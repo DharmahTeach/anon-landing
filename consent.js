@@ -1,9 +1,9 @@
 (() => {
   const STORAGE_KEY = "anondrop_cookie_consent";
 
-  // Замените на реальные ID счётчиков перед публикацией
+  // ID счётчиков (подключаются только после согласия пользователя)
   const YM_COUNTER_ID = 114795291;
-  const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+  const GTM_ID = "GTM-PNHJ5CL6";
 
   let analyticsLoaded = false;
 
@@ -38,27 +38,26 @@
     });
   }
 
-  function loadGoogleAnalytics(measurementId) {
-    if (!measurementId || measurementId === "G-XXXXXXXXXX") return;
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-    document.head.appendChild(script);
-
+  function loadGoogleAnalytics(gtmId) {
+    if (!gtmId) return;
     window.dataLayer = window.dataLayer || [];
     function gtag() {
       window.dataLayer.push(arguments);
     }
     window.gtag = gtag;
     gtag("js", new Date());
-    gtag("config", measurementId, { anonymize_ip: true });
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+    document.head.appendChild(script);
   }
 
   function enableAnalytics() {
     if (analyticsLoaded) return;
     analyticsLoaded = true;
     loadYandexMetrika(YM_COUNTER_ID);
-    loadGoogleAnalytics(GA_MEASUREMENT_ID);
+    loadGoogleAnalytics(GTM_ID);
   }
 
   function getConsent() {
